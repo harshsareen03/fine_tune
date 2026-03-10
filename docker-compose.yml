@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    container_name: ai-nlp-analyzer-api
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: .
+    container_name: ai-nlp-analyzer-frontend
+    command:
+      - streamlit
+      - run
+      - frontend/streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+    environment:
+      API_BASE_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+
